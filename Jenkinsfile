@@ -15,6 +15,7 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
+                bat 'C:\\Python314\\python.exe -m pip install flask'
                 bat 'C:\\Python314\\python.exe app.py'
             }
         }
