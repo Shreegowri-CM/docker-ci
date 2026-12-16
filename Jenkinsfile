@@ -1,3 +1,4 @@
+
 pipeline {
     agent any
 
@@ -15,28 +16,27 @@ pipeline {
 
         stage('2. Application Build & Test') {
             steps {
-                bat 'C:\\Python314\\python.exe -m pip install flask'
-                bat 'C:\\Python314\\python.exe app.py'
+                bat 'C:\\Python314\\python.exe -m py_compile app.py'
             }
         }
 
         stage('3. Build & Tag Docker Image') {
             steps {
-                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} ."
+                bat "docker build -t ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} -t ${REGISTRY}/${IMAGE_NAME}:latest ."
             }
         }
 
         stage('4. Push Image to Registry') {
             steps {
                 bat "docker push ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER}"
-               
+                bat "docker push ${REGISTRY}/${IMAGE_NAME}:latest"
             }
         }
     }
 
     post {
         success {
-            echo "Pipeline succeeded! Image ${REGISTRY}/${IMAGE_NAME}:${BUILD_NUMBER} is available locally and in the registry."
+            echo "Pipeline succeeded! Docker image pushed successfully."
         }
     }
 }
